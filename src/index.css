@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --tva-bg: #120e0b;
+  --tva-bg-deep: #0c0907;
+  --tva-panel: #1c1612;
+  --tva-panel-elev: #251d17;
+  --tva-panel-cream: #efe5cc;
+  --tva-border: #4a3726;
+  --tva-border-bright: #d9621a;
+  --tva-orange: #d9621a;
+  --tva-amber: #f5a623;
+  --tva-gold: #ffd166;
+  --tva-cream: #f4ebd2;
+  --tva-text: #f3e8cf;
+  --tva-muted: #b7a48a;
+  --tva-dim: #826f57;
+  --tva-green: #72c47a;
+  --tva-green-soft: rgba(114, 196, 122, 0.14);
+  --tva-amber-soft: rgba(245, 166, 35, 0.14);
+  --tva-orange-soft: rgba(217, 98, 26, 0.16);
+  --tva-shadow: 0 22px 60px -22px rgba(0, 0, 0, 0.85);
+  --tva-scan-opacity: 0.045;
+  --tva-grid: rgba(245, 166, 35, 0.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--tva-bg);
+  color: var(--tva-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-mono-tva {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-display-tva {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+/* Subtle CRT background grid */
+.tva-grid-bg {
+  background-image:
+    linear-gradient(var(--tva-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tva-grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Subtle CRT scanlines */
+.tva-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, var(--tva-scan-opacity)) 3px,
+    rgba(0, 0, 0, var(--tva-scan-opacity)) 4px
+  );
+  pointer-events: none;
+}
+
+/* Animated horizontal orange scanning beam */
+@keyframes tvaScanBeam {
+  0% { transform: translateY(-120%); opacity: 0; }
+  12% { opacity: 0.65; }
+  88% { opacity: 0.45; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+.tva-scan-beam {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.8), transparent);
+  box-shadow: 0 0 18px rgba(245, 166, 35, 0.55);
+  animation: tvaScanBeam 9s linear infinite;
+  pointer-events: none;
+  z-index: 45;
+}
+
+@keyframes tvaBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.tva-cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 1.05em;
+  vertical-align: -0.16em;
+  background: var(--tva-amber);
+  animation: tvaBlink 1s step-end infinite;
+}
+
+/* TVA chamfered industrial card */
+.tva-panel {
+  background: var(--tva-panel);
+  border: 1px solid var(--tva-border);
+  box-shadow: var(--tva-shadow);
+}
+
+.tva-panel-glow {
+  border-color: var(--tva-border-bright);
+  box-shadow: 0 0 28px -12px rgba(245, 166, 35, 0.35), var(--tva-shadow);
+}
+
+/* Retro cream document badge */
+.tva-cream-strip {
+  background: var(--tva-panel-cream);
+  color: #1f1710;
+  border: 1px solid #9d8058;
+}
+
+/* Amber glow helper */
+.tva-amber-glow {
+  text-shadow: 0 0 18px rgba(245, 166, 35, 0.45);
+}
+
+/* Custom retro scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tva-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5c432c;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tva-orange);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tva-scan-beam,
+  .tva-cursor {
+    animation: none;
+  }
+}
